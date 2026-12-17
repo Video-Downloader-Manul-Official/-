@@ -1,77 +1,26 @@
--- 1. සියලුම පිරිමි සේවකයින්ගේ නම් සහ වයස පෙන්වන්න
-SELECT ename, age
-FROM Employee
-WHERE sex = 'Male';
+UPDATE Employee
+SET age = age + 1
+WHERE ename = 'Nimal';
+
+UPDATE Employee
+SET age = 17
+WHERE age < 16 AND sex = 'Male';
 
 
--- 2. වයස 13 ට වැඩි සහ 16 ට අඩු සේවකයින්ගේ නම් පෙන්වන්න
-SELECT ename
-FROM Employee
-WHERE age > 13 AND age < 16;
+UPDATE Department
+SET name = 'Human Resources'
+WHERE name = 'HR';
 
 
--- 3. කාන්තා සේවකයින්ගේ හෝ වයස 14 ට අඩු සේවකයින්ගේ සියලුම තොරතුරු පෙන්වන්න
-SELECT *
-FROM Employee
-WHERE sex = 'Female' OR age < 14;
+UPDATE Employee
+SET age = 18
+WHERE age < 14 OR sex = 'Female';
 
 
--- 4. වයස 14 ට වැඩි සහ පිරිමි සේවකයින්ගේ නම් පෙන්වන්න
-SELECT ename
-FROM Employee
-WHERE age > 14 AND sex = 'Male';
+UPDATE Department
+SET name = 'Finance'
+WHERE did = 3;
 
-
--- 5. වයස 12 හෝ 16 වන සේවකයින්ගේ නම් පෙන්වන්න
-SELECT ename
-FROM Employee
-WHERE age = 12 OR age = 16;
-
-
--- 6. දෙපාර්තමේන්තු අංක 1 සහ 2 දෙකෙහිම සේවය කරන සේවකයින්ගේ නම් පෙන්වන්න
-SELECT ename
-FROM Employee
-WHERE eid IN (
-    SELECT eid
-    FROM Engagement
-    WHERE did = 1
-)
-AND eid IN (
-    SELECT eid
-    FROM Engagement
-    WHERE did = 2
-);
-
-
--- 7. IT දෙපාර්තමේන්තුවට අනුයුක්ත සේවකයින්ගේ නම් සහ දෙපාර්තමේන්තුවේ නම පෙන්වන්න
-SELECT Employee.ename, Department.name
-FROM Employee
-JOIN Engagement ON Employee.eid = Engagement.eid
-JOIN Department ON Engagement.did = Department.did
-WHERE Department.name = 'IT';
-
-
--- 8. IT හෝ HR දෙපාර්තමේන්තු වල සේවය කරන සේවකයින්ගේ නම් පෙන්වන්න
-SELECT Employee.ename
-FROM Employee
-JOIN Engagement ON Employee.eid = Engagement.eid
-JOIN Department ON Engagement.did = Department.did
-WHERE Department.name = 'IT' OR Department.name = 'HR';
-
-
--- 9. Accounts දෙපාර්තමේන්තුවේ සේවය කරන කාන්තා සේවකයින්ගේ නම් පෙන්වන්න
-SELECT Employee.ename
-FROM Employee
-JOIN Engagement ON Employee.eid = Engagement.eid
-JOIN Department ON Engagement.did = Department.did
-WHERE Department.name = 'Accounts'
-AND Employee.sex = 'Female';
-
-
--- 10. IT දෙපාර්තමේන්තුවේ සේවය කරන සහ වයස 13 ට වැඩි සේවකයින්ගේ නම් පෙන්වන්න
-SELECT Employee.ename
-FROM Employee
-JOIN Engagement ON Employee.eid = Engagement.eid
-JOIN Department ON Engagement.did = Department.did
-WHERE Department.name = 'IT'
-AND Employee.age > 13;
+UPDATE Department
+SET name = 'Marketing and Sales'
+WHERE did = 4;
