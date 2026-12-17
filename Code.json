@@ -1,0 +1,24 @@
+-- Table එක සෑදීම (පිටුවේ ඇති columns අනුව)
+CREATE TABLE IF NOT EXISTS CUSTOMERS (
+    ID INT PRIMARY KEY,
+    NAME VARCHAR(100),
+    AGE INT,
+    ADDRESS VARCHAR(150),
+    SALARY DECIMAL(10, 2)
+);
+
+-- ක්‍රමය 01: INSERT INTO ... VALUES ...
+INSERT INTO CUSTOMERS (ID, NAME, AGE, ADDRESS, SALARY)
+VALUES (100, 'Kamal Perera', 37, 'Eheliyagoda', 45000.00);
+
+INSERT INTO CUSTOMERS (ID, NAME, AGE, ADDRESS, SALARY)
+VALUES (102, 'Muffy Lora', 24, 'Galle', 10000.00);
+
+-- ක්‍රමය 02: INSERT INTO ... SET ...
+INSERT INTO CUSTOMERS
+SET ID = 100, NAME = 'Kamal Perera', AGE = 37,
+    ADDRESS = 'Eheliyagoda', SALARY = 45000.00;
+
+INSERT INTO CUSTOMERS
+SET ID = 102, NAME = 'Muffy Lora', AGE = 24,
+    ADDRESS = 'Galle', SALARY = 10000.00;
