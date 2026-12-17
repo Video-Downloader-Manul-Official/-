@@ -1,14 +1,1 @@
-DELETE FROM Employee
-WHERE ename = 'Nimal';
-
-DELETE FROM Employee
-WHERE age < 15 AND sex = 'Female';
-
-DELETE FROM Engagement
-WHERE did = 2 OR did = 4;
-
-DELETE FROM Employee
-WHERE age > 15 AND sex = 'Male';
-
-DELETE FROM Engagement
-WHERE eid = 1 OR eid = 3;
+{}
