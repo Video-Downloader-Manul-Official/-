@@ -1,26 +1,14 @@
-UPDATE Employee
-SET age = age + 1
+DELETE FROM Employee
 WHERE ename = 'Nimal';
 
-UPDATE Employee
-SET age = 17
-WHERE age < 16 AND sex = 'Male';
+DELETE FROM Employee
+WHERE age < 15 AND sex = 'Female';
 
+DELETE FROM Engagement
+WHERE did = 2 OR did = 4;
 
-UPDATE Department
-SET name = 'Human Resources'
-WHERE name = 'HR';
+DELETE FROM Employee
+WHERE age > 15 AND sex = 'Male';
 
-
-UPDATE Employee
-SET age = 18
-WHERE age < 14 OR sex = 'Female';
-
-
-UPDATE Department
-SET name = 'Finance'
-WHERE did = 3;
-
-UPDATE Department
-SET name = 'Marketing and Sales'
-WHERE did = 4;
+DELETE FROM Engagement
+WHERE eid = 1 OR eid = 3;
