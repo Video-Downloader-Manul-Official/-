@@ -1,23 +1,16 @@
-
-CREATE DATABASE IF NOT EXISTS company;
-USE company;
-
--- Employee table
-CREATE TABLE IF NOT EXISTS Employee (
+CREATE TABLE Employee (
     eid INT PRIMARY KEY,
     ename VARCHAR(50),
     sex VARCHAR(10),
     age INT
 );
 
--- Department table (පොතේ 4 වන ප්‍රශ්නයේ පරිදි column නම name ලෙස සකසා ඇත)
-CREATE TABLE IF NOT EXISTS Department (
+CREATE TABLE Department (
     did INT PRIMARY KEY,
-    name VARCHAR(50)
+    dname VARCHAR(50)
 );
 
--- Engagement table (Foreign keys සමඟ)
-CREATE TABLE IF NOT EXISTS Engagement (
+CREATE TABLE Engagement (
     eid INT,
     did INT,
     PRIMARY KEY (eid, did),
